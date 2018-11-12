@@ -1,6 +1,9 @@
 # checkout-order-total-kata wiki
 The following is a brief summary of the components of this programming exercise solution.
 
+## Workflow
+I chose to use Gitflow for this application.
+
 ## Architecture
 The checkout order total application is an [Onion Architecture](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) implementation.  Purposefully structured to direct dependencies, all multi-layer coupling is directed from outer to inner layers.  The layers are as follows, from innermost to outermost:
 
@@ -58,10 +61,7 @@ An extremely simple map of the application service contracts to a WebAPI project
 ## Infrastructure Notes
 A basic in-memory storage implementation.  Since there is only in-memory storage, the persistence model is extremely thin.  Orders and Products are the only stored entities and their access is appropriately primitive.  Were this not a kata, there would be several more stored entity types which would likely necessitate the unit of work pattern.
 
-## Test
+## Test Notes
 Frankly, my first significant-scale testing project.  Contains a fair mix of unit and integration tests (heavier on unit tests inside the domain and integration tests outside).
 
 I tried to test the contracts (e.g. `ICheckoutServiceTest`) where implementation-specific details wouldn't matter.  This way, any new implementations won't require recreating those tests.  Implementation-specific tests (e.g. a lot of validation tests) can be found under the implementation (e.g. `CheckoutServiceTest`).
-
-## Workflow
-I chose to use Gitflow for this application.
